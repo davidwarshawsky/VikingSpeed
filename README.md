@@ -2,15 +2,15 @@
 
 <a href="https://openviking.ai/" target="_blank">
   <picture>
-    <img alt="OpenViking" src="docs/images/ov-logo.png" width="200px" height="auto">
+    <img alt="VikingSpeed" src="docs/images/ov-logo.png" width="200px" height="auto">
   </picture>
 </a>
 
-### OpenViking: The Context Database for AI Agents
+### VikingSpeed: A Go-based Context Database for AI Agents
 
 English / [中文](README_CN.md) / [日本語](README_JA.md)
 
-<a href="https://www.openviking.ai">Website</a> · <a href="https://github.com/volcengine/OpenViking">GitHub</a> · <a href="https://github.com/volcengine/OpenViking/issues">Issues</a> · <a href="https://www.openviking.ai/docs">Docs</a>
+<a href="https://www.vikingspeed.ai">Website</a> · <a href="https://github.com/vikingspeed/VikingSpeed">GitHub</a> · <a href="https://github.com/vikingspeed/VikingSpeed/issues">Issues</a> · <a href="https://www.vikingspeed.ai/docs">Docs</a>
 
 [![][release-shield]][release-link]
 [![][github-stars-shield]][github-stars-link]
@@ -41,13 +41,11 @@ In the AI era, data is abundant, but high-quality context is hard to come by. Wh
 - **Unobservable Context**: The implicit retrieval chain of traditional RAG is like a black box, making it hard to debug when errors occur.
 - **Limited Memory Iteration**: Current memory is just a record of user interactions, lacking Agent-related task memory.
 
-### The OpenViking Solution
+### The VikingSpeed Solution
 
-**OpenViking** is an open-source **Context Database** designed specifically for AI Agents.
+**VikingSpeed** is a Go-based fork of OpenViking, designed specifically for AI Agents. We aim to define a minimalist context interaction paradigm for Agents, allowing developers to completely say goodbye to the hassle of context management. VikingSpeed abandons the fragmented vector storage model of traditional RAG and innovatively adopts a **"file system paradigm"** to unify the structured organization of memories, resources, and skills needed by Agents.
 
-We aim to define a minimalist context interaction paradigm for Agents, allowing developers to completely say goodbye to the hassle of context management. OpenViking abandons the fragmented vector storage model of traditional RAG and innovatively adopts a **"file system paradigm"** to unify the structured organization of memories, resources, and skills needed by Agents.
-
-With OpenViking, developers can build an Agent's brain just like managing local files:
+With VikingSpeed, developers can build an Agent's brain just like managing local files:
 
 - **Filesystem Management Paradigm** → **Solves Fragmentation**: Unified context management of memories, resources, and skills based on a filesystem paradigm.
 - **Tiered Context Loading** → **Reduces Token Consumption**: L0/L1/L2 three-tier structure, loaded on demand, significantly saving costs.
@@ -61,47 +59,32 @@ With OpenViking, developers can build an Agent's brain just like managing local 
 
 ### Prerequisites
 
-Before starting with OpenViking, please ensure your environment meets the following requirements:
+Before starting with VikingSpeed, please ensure your environment meets the following requirements:
 
-- **Python Version**: 3.10 or higher
-- **Go Version**: 1.22 or higher (Required for building AGFS components)
-- **C++ Compiler**: GCC 9+ or Clang 11+ (Required for building core extensions)
+- **Go Version**: 1.22 or higher
 - **Operating System**: Linux, macOS, Windows
 - **Network Connection**: A stable network connection is required (for downloading dependencies and accessing model services)
 
 ### 1. Installation
 
-#### Python Package
+#### Go Package
 
 ```bash
-pip install openviking --upgrade --force-reinstall
-```
-
-#### Rust CLI (Optional)
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/volcengine/OpenViking/main/crates/ov_cli/install.sh | bash
-```
-
-Or build from source:
-
-```bash
-cargo install --git https://github.com/volcengine/OpenViking ov_cli
+go install github.com/vikingspeed/VikingSpeed@latest
 ```
 
 ### 2. Model Preparation
 
-OpenViking requires the following model capabilities:
+VikingSpeed requires the following model capabilities:
 - **VLM Model**: For image and content understanding
 - **Embedding Model**: For vectorization and semantic retrieval
 
 #### Supported VLM Providers
 
-OpenViking supports three VLM providers:
+VikingSpeed supports various VLM providers:
 
 | Provider | Description | Get API Key |
 |----------|-------------|-------------|
-| `volcengine` | Volcengine Doubao Models | [Volcengine Console](https://console.volcengine.com/ark/region:ark+cn-beijing/overview?briefPage=0&briefType=introduce&type=new&utm_content=OpenViking&utm_medium=devrel&utm_source=OWO&utm_term=OpenViking) |
 | `openai` | OpenAI Official API | [OpenAI Platform](https://platform.openai.com) |
 | `litellm` | Unified access to various third-party models (Anthropic, DeepSeek, Gemini, vLLM, Ollama, etc.) | See [LiteLLM Providers](https://docs.litellm.ai/docs/providers) |
 
@@ -111,36 +94,6 @@ OpenViking supports three VLM providers:
 
 #### Provider-Specific Notes
 
-<details>
-<summary><b>Volcengine (Doubao)</b></summary>
-
-Volcengine supports both model names and endpoint IDs. Using model names is recommended for simplicity:
-
-```json
-{
-  "vlm": {
-    "provider": "volcengine",
-    "model": "doubao-seed-2-0-pro-260215",
-    "api_key": "your-api-key",
-    "api_base": "https://ark.cn-beijing.volces.com/api/v3"
-  }
-}
-```
-
-You can also use endpoint IDs (found in [Volcengine ARK Console](https://console.volcengine.com/ark/region:ark+cn-beijing/overview?briefPage=0&briefType=introduce&type=new&utm_content=OpenViking&utm_medium=devrel&utm_source=OWO&utm_term=OpenViking):
-
-```json
-{
-  "vlm": {
-    "provider": "volcengine",
-    "model": "ep-20241220174930-xxxxx",
-    "api_key": "your-api-key",
-    "api_base": "https://ark.cn-beijing.volces.com/api/v3"
-  }
-}
-```
-
-</details>
 
 <details>
 <summary><b>OpenAI</b></summary>
@@ -393,7 +346,7 @@ Get your Google API key at https://aistudio.google.com/apikey
 After creating the configuration file, set the environment variable to point to it (Linux/macOS):
 
 ```bash
-export OPENVIKING_CONFIG_FILE=~/.openviking/ov.conf # by default
+export VIKINGSPEED_CONFIG_FILE=~/.vikingspeed/vs.conf # by default
 ```
 
 On Windows, use one of the following:
@@ -401,13 +354,13 @@ On Windows, use one of the following:
 PowerShell:
 
 ```powershell
-$env:OPENVIKING_CONFIG_FILE = "$HOME/.openviking/ov.conf"
+$env:VIKINGSPEED_CONFIG_FILE = "$HOME/.vikingspeed/vs.conf"
 ```
 
 Command Prompt (cmd.exe):
 
 ```bat
-set "OPENVIKING_CONFIG_FILE=%USERPROFILE%\.openviking\ov.conf"
+set "VIKINGSPEED_CONFIG_FILE=%USERPROFILE%\.vikingspeed\vs.conf"
 ```
 
 > 💡 **Tip**: You can also place the configuration file in other locations, just specify the correct path in the environment variable.
@@ -455,66 +408,56 @@ Now let's run a complete example to experience the core features of OpenViking.
 #### Launch Server
 
 ```bash
-openviking-server
+vikingspeed-server
 ```
 
 or you can run in background
 
 ```bash
-nohup openviking-server > /data/log/openviking.log 2>&1 &
+nohup vikingspeed-server > /data/log/vikingspeed.log 2>&1 &
 ```
 
 #### Run the CLI
 
 ```bash
-ov status
-ov add-resource https://github.com/volcengine/OpenViking # --wait
-ov ls viking://resources/
-ov tree viking://resources/volcengine -L 2
+vs status
+vs add-resource https://github.com/vikingspeed/VikingSpeed # --wait
+vs ls viking://resources/
+vs tree viking://resources/vikingspeed -L 2
 # wait some time for semantic processing if not --wait
-ov find "what is openviking"
-ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/zh
+vs find "what is vikingspeed"
+vs grep "vikingspeed" --uri viking://resources/vikingspeed/VikingSpeed/docs/zh
 ```
 
-Congratulations! You have successfully run OpenViking 🎉
+Congratulations! You have successfully run VikingSpeed 🎉
 
-### VikingBot Quick Start
+### VikingSpeed Bot Quick Start
 
-VikingBot is an AI agent framework built on top of OpenViking. Here's how to get started:
+VikingSpeed Bot is an AI agent framework built on top of VikingSpeed. Here's how to get started:
 
 ```bash
-# Option 1: Install VikingBot from PyPI (recommended for most users)
-pip install "openviking[bot]"
+# Option 1: Install VikingSpeed Bot from source (recommended for most users)
+go install github.com/vikingspeed/VikingSpeed/cmd/vikingspeed-bot@latest
 
-# Option 2: Install VikingBot from source (for development)
-uv pip install -e ".[bot]"
-
-# Start OpenViking server with Bot enabled
-openviking-server --with-bot
+# Start VikingSpeed server with Bot enabled
+vikingspeed-server --with-bot
 
 # In another terminal, start interactive chat
-ov chat
+vs chat
 ```
 
-If you use the official Docker image, `vikingbot` is already bundled in the image and starts by default together with the OpenViking server and console UI. You can disable it at runtime with either `--without-bot` or `-e OPENVIKING_WITH_BOT=0`.
+If you use the official Docker image, `vikingspeedbot` is already bundled in the image and starts by default together with the VikingSpeed server and console UI. You can disable it at runtime with either `--without-bot` or `-e VIKINGSPEED_WITH_BOT=0`.
 
 ---
 
 ## Server Deployment Details
 
-For production environments, we recommend running OpenViking as a standalone HTTP service to provide persistent, high-performance context support for your AI Agents.
+For production environments, we recommend running VikingSpeed as a standalone HTTP service to provide persistent, high-performance context support for your AI Agents.
 
-🚀 **Deploy OpenViking on Cloud**:
-To ensure optimal storage performance and data security, we recommend deploying on **Volcengine Elastic Compute Service (ECS)** using the **veLinux** operating system. We have prepared a detailed step-by-step guide to get you started quickly.
+🚀 **Deploy VikingSpeed on Cloud**:
+To ensure optimal storage performance and data security, we recommend deploying on your preferred cloud provider using a Linux-based operating system. We have prepared a detailed step-by-step guide to get you started quickly.
 
-👉 **[View: Server Deployment & ECS Setup Guide](./docs/en/getting-started/03-quickstart-server.md)**
-
-
-## OpenClaw Context Plugin Details
-
-* Test Dataset: Effect testing based on LoCoMo10 (https://github.com/snap-research/locomo) long-range dialogues (1,540 cases in total after removing category5 without ground truth)
-* Experimental Groups: Since users may not disable OpenClaw's native memory when using OpenViking, we added experimental groups with native memory enabled or disabled
-* OpenViking Version: 0.1.18
+👉 **[View: Server Deployment & Cloud Setup Guide](./docs/en/getting-started/03-quickstart-server.md)**
 * Model: seed-2.0-code
 * Evaluation Script: https://github.com/ZaynJarvis/openclaw-eval/tree/main
 
@@ -572,7 +515,7 @@ viking://
 
 ### 2. Tiered Context Loading → Reduces Token Consumption
 
-Stuffing massive amounts of context into a prompt all at once is not only expensive but also prone to exceeding model windows and introducing noise. OpenViking automatically processes context into three levels upon writing:
+Stuffing massive amounts of context into a prompt all at once is not only expensive but also prone to exceeding model windows and introducing noise. VikingSpeed automatically processes context into three levels upon writing:
 - **L0 (Abstract)**: A one-sentence summary for quick retrieval and identification.
 - **L1 (Overview)**: Contains core information and usage scenarios for Agent decision-making during the planning phase.
 - **L2 (Details)**: The full original data, for deep reading by the Agent when absolutely necessary.
@@ -610,13 +553,13 @@ This "lock high-score directory first, then refine content exploration" strategy
 
 ### 4. Visualized Retrieval Trajectory → Observable Context
 
-OpenViking's organization uses a hierarchical virtual filesystem structure. All context is integrated in a unified format, and each entry corresponds to a unique URI (like a `viking://` path), breaking the traditional flat black-box management mode with a clear hierarchy that is easy to understand.
+VikingSpeed's organization uses a hierarchical virtual filesystem structure. All context is integrated in a unified format, and each entry corresponds to a unique URI (like a `viking://` path), breaking the traditional flat black-box management mode with a clear hierarchy that is easy to understand.
 
 The retrieval process adopts a directory recursive strategy. The trajectory of directory browsing and file positioning for each retrieval is fully preserved, allowing users to clearly observe the root cause of problems and guide the optimization of retrieval logic. Learn more: [Retrieval Mechanism](./docs/en/concepts/07-retrieval.md)
 
 ### 5. Automatic Session Management → Context Self-Iteration
 
-OpenViking has a built-in memory self-iteration loop. At the end of each session, developers can actively trigger the memory extraction mechanism. The system will asynchronously analyze task execution results and user feedback, and automatically update them to the User and Agent memory directories.
+VikingSpeed has a built-in memory self-iteration loop. At the end of each session, developers can actively trigger the memory extraction mechanism. The system will asynchronously analyze task execution results and user feedback, and automatically update them to the User and Agent memory directories.
 
 - **User Memory Update**: Update memories related to user preferences, making Agent responses better fit user needs.
 - **Agent Experience Accumulation**: Extract core content such as operational tips and tool usage experience from task execution experience, aiding efficient decision-making in subsequent tasks.
@@ -640,41 +583,39 @@ For more details, please see: **[About Us](./docs/en/about/01-about-us.md)**
 OpenViking is still in its early stages, and there are many areas for improvement and exploration. We sincerely invite every developer passionate about AI Agent technology:
 
 - Light up a precious **Star** for us to give us the motivation to move forward.
-- Visit our [**Website**](https://www.openviking.ai) to understand the philosophy we convey, and use it in your projects via the [**Documentation**](https://www.openviking.ai/docs). Feel the change it brings and give us feedback on your truest experience.
+- Visit our [**Website**](https://www.vikingspeed.ai) to understand the philosophy we convey, and use it in your projects via the [**Documentation**](https://www.vikingspeed.ai/docs). Feel the change it brings and give us feedback on your truest experience.
 - Join our community to share your insights, help answer others' questions, and jointly create an open and mutually helpful technical atmosphere:
-  - 📱 **Lark Group**: Scan the QR code to join → [View QR Code](./docs/en/about/01-about-us.md#lark-group)
-  - 💬 **WeChat Group**: Scan the QR code to add assistant → [View QR Code](./docs/en/about/01-about-us.md#wechat-group)
-  - 🎮 **Discord**: [Join Discord Server](https://discord.com/invite/eHvx8E9XF3)
-  - 🐦 **X (Twitter)**：[Follow us](https://x.com/openvikingai)
-- Become a **Contributor**, whether submitting a bug fix or contributing a new feature, every line of your code will be an important cornerstone of OpenViking's growth.
+  - 📱 **Discord**: [Join Discord Server](https://discord.com/invite/vikingspeed)
+  - 🐦 **X (Twitter)**：[Follow us](https://x.com/vikingspeedai)
+- Become a **Contributor**, whether submitting a bug fix or contributing a new feature, every line of your code will be an important cornerstone of VikingSpeed's growth.
 
 Let's work together to define and build the future of AI Agent context management. The journey has begun, looking forward to your participation!
 
 ### Star Trend
 
-[![Star History Chart](https://api.star-history.com/svg?repos=volcengine/OpenViking&type=timeline&legend=top-left)](https://www.star-history.com/#volcengine/OpenViking&type=timeline&legend=top-left)
+[![Star History Chart](https://api.star-history.com/svg?repos=vikingspeed/VikingSpeed&type=timeline&legend=top-left)](https://www.star-history.com/#vikingspeed/VikingSpeed&type=timeline&legend=top-left)
 
 ## License
 
-The OpenViking project uses different licenses for different components:
+The VikingSpeed project uses different licenses for different components:
 
 - **Main Project**: AGPLv3 - see the [LICENSE](./LICENSE) file for details
-- **crates/ov_cli**: Apache 2.0 - see the [LICENSE](./crates/ov_cli/LICENSE) for details
+- **cmd/vs_cli**: Apache 2.0 - see the [LICENSE](./cmd/vs_cli/LICENSE) for details
 - **examples**: Apache 2.0 - see the [LICENSE](./examples/LICENSE) for details
 - **third_party**: Respective original licenses of third-party projects
 
 
 <!-- Link Definitions -->
 
-[release-shield]: https://img.shields.io/github/v/release/volcengine/OpenViking?color=369eff&labelColor=black&logo=github&style=flat-square
-[release-link]: https://github.com/volcengine/OpenViking/releases
+[release-shield]: https://img.shields.io/github/v/release/vikingspeed/VikingSpeed?color=369eff&labelColor=black&logo=github&style=flat-square
+[release-link]: https://github.com/vikingspeed/VikingSpeed/releases
 [license-shield]: https://img.shields.io/badge/license-AGPLv3-white?labelColor=black&style=flat-square
-[license-shield-link]: https://github.com/volcengine/OpenViking/blob/main/LICENSE
-[last-commit-shield]: https://img.shields.io/github/last-commit/volcengine/OpenViking?color=c4f042&labelColor=black&style=flat-square
-[last-commit-shield-link]: https://github.com/volcengine/OpenViking/commits/main
-[github-stars-shield]: https://img.shields.io/github/stars/volcengine/OpenViking?labelColor&style=flat-square&color=ffcb47
-[github-stars-link]: https://github.com/volcengine/OpenViking
-[github-issues-shield]: https://img.shields.io/github/issues/volcengine/OpenViking?labelColor=black&style=flat-square&color=ff80eb
-[github-issues-shield-link]: https://github.com/volcengine/OpenViking/issues
-[github-contributors-shield]: https://img.shields.io/github/contributors/volcengine/OpenViking?color=c4f042&labelColor=black&style=flat-square
-[github-contributors-link]: https://github.com/volcengine/OpenViking/graphs/contributors
+[license-shield-link]: https://github.com/vikingspeed/VikingSpeed/blob/main/LICENSE
+[last-commit-shield]: https://img.shields.io/github/last-commit/vikingspeed/VikingSpeed?color=c4f042&labelColor=black&style=flat-square
+[last-commit-shield-link]: https://github.com/vikingspeed/VikingSpeed/commits/main
+[github-stars-shield]: https://img.shields.io/github/stars/vikingspeed/VikingSpeed?labelColor&style=flat-square&color=ffcb47
+[github-stars-link]: https://github.com/vikingspeed/VikingSpeed
+[github-issues-shield]: https://img.shields.io/github/issues/vikingspeed/VikingSpeed?labelColor=black&style=flat-square&color=ff80eb
+[github-issues-shield-link]: https://github.com/vikingspeed/VikingSpeed/issues
+[github-contributors-shield]: https://img.shields.io/github/contributors/vikingspeed/VikingSpeed?color=c4f042&labelColor=black&style=flat-square
+[github-contributors-link]: https://github.com/vikingspeed/VikingSpeed/graphs/contributors
