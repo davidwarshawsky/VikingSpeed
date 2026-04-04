@@ -1,0 +1,41 @@
+# Ignore build artifacts
+ov
+server
+coverage.out
+coverage.html
+
+# Ignore git files
+git
+.git
+.gitignore
+.gitmodules
+
+# Ignore IDE files
+.idea
+.vscode
+*.swp
+
+# Ignore test files
+*_test.go
+
+# Ignore go_rewrite directory (duplicate)
+go_rewrite
+
+# Ignore data directories
+data
+logs
+
+# Ignore environment files
+.env
+*.env
+
+# Ignore documentation
+*.md
+LICENSE
+
+# Ignore build directories
+bin
+build
+
+# Ignore dependency directories
+vendor
